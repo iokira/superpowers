@@ -14,10 +14,10 @@ description: Use when about to claim work is complete, fixed, or passing, before
 ## The Iron Law
 
 ```
-NO COMPLETION CLAIMS WITHOUT FRESH VERIFICATION EVIDENCE
+NO COMPLETION CLAIMS WITHOUT APPLICABLE VERIFICATION EVIDENCE
 ```
 
-If you haven't run the verification command in this message, you cannot claim it passes.
+Claim a pass only from a successful run whose relevant inputs, dependencies, environment and verified condition remain unchanged.
 
 ## Evidence reuse
 
@@ -60,7 +60,7 @@ Skip any step = lying, not verifying
 - Relying on partial verification
 - Thinking "just this once"
 - Tired and wanting work over
-- **ANY wording implying success without having run verification**
+- **ANY wording implying success without applicable verification evidence**
 
 ## Rationalization Prevention
 
@@ -85,7 +85,7 @@ Skip any step = lying, not verifying
 
 **Regression tests (TDD Red-Green):**
 ```
-✅ Write → Run (pass) → Revert fix → Run (MUST FAIL) → Restore → Run (pass)
+✅ Verify the expected failure in an isolated baseline → apply the fix → run (pass)
 ❌ "I've written a regression test" (without red-green verification)
 ```
 

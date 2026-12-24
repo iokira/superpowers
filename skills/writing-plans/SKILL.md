@@ -178,4 +178,4 @@ If you find issues, fix them inline. No need to re-review — just fix and move 
 
 ## Execution Handoff
 
-Luna creates the detailed plan from the settled design and acceptance criteria. Save it in the path above, perform the self-review, and proceed directly to superpowers:executing-plans. Ask the owner only if a reserved decision remains.
+The implementation owner creates the detailed plan from the settled design and acceptance criteria. Save it in the path above, perform the self-review, and proceed directly to superpowers:executing-plans. Ask the owner only if a reserved decision remains.

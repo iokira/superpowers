@@ -147,7 +147,7 @@ Ready to implement <feature-name>
 | Neither exists | Check instruction file, then default `.worktrees/` |
 | Directory not ignored | Add to .gitignore + commit |
 | Permission error on create | Sandbox fallback, work in place |
-| Tests fail during baseline | Report failures + ask |
+| Tests fail during baseline | Investigate setup and baseline failures independently |
 | No package.json/Cargo.toml | Skip dependency install |
 | Plan touches multiple repos | Create a matching worktree in each repo, same branch name |
 

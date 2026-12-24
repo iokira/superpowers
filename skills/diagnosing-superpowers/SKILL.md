@@ -56,10 +56,7 @@ Create a todo per step. Steps 5–7 run only on their stated condition.
    Archive (`zip -r` or `tar -czf`) only after approval. With the archive
    path, state what it contains, point at the scrub log for replacements, and
    say scrubbing can miss things: they must review every file before sharing.
-7. **Similar sessions** — when asked. Turn confirmed findings into a
-   signature, list candidates by mtime and size, find marker line numbers,
-   dispatch `prompts/similar-session.md` per candidate in parallel, and
-   append report §9.
+7. **Similar sessions** — when requested, inspect candidates inline by modification time, size and marker lines. Cite evidence and append report §9. Export or submit externally only with specific owner authorization.
 
 ## Quick reference
 
