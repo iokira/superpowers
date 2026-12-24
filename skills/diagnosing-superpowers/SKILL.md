@@ -8,9 +8,7 @@ description: Use when a superpowers session went wrong and your human partner wa
 ## Overview
 
 Pin down with your human partner what went wrong in a session, read the
-transcripts on disk, and report what happened with evidence. You report;
-you do not diagnose superpowers. Whoever triages the bundle or the issue
-decides whether superpowers changes.
+transcripts on disk, and report what happened with evidence. Analyze relevant local session evidence inline. Report findings and proposed changes with evidence. Apply skill changes only after explicit owner approval.
 
 **Core principle:** Every finding cites `path:line`. No citation, no
 finding. Every number comes from the transcript or from a command you ran,
@@ -33,14 +31,7 @@ Create a todo per step. Steps 5–7 run only on their stated condition.
    `~/.superpowers/diagnosing-superpowers/<session-id>/`, tell your
    partner the path, and fill `templates/case.md` there, following its
    provenance rules for environment and skill observations.
-3. **Triage.** Read the region around the reported problem yourself. Then
-   dispatch one analyst subagent per dimension in parallel, each given the
-   case file path, `prompts/analyst-common.md`, and one dimension file from
-   `prompts/`: `skill-timeline.md`,
-   `plan-adherence.md`, `repeated-work.md`, `stumbles.md`,
-   `quality-evidence.md`, `request-conflicts.md`, `cost-and-time.md`.
-   Split a dimension by turn range when the transcript is long. Discard
-   any returned finding without `path:line`.
+3. **Triage.** Read the relevant local session evidence inline, examining skill selection, plan adherence, repeated work, failures and cost where relevant. Cite path and line for each finding. Do not dispatch parallel analysts.
 4. **Report.** Fill every section of `templates/report.md` in order, write
    it to the workspace, show it, and give the path. Check what cited content
    actually proves and preserve the supporting case; a symlink alias is not a
@@ -50,10 +41,10 @@ Create a todo per step. Steps 5–7 run only on their stated condition.
    `references/github-issues.md`; show matches and suggest commenting on
    the closest, or fill `templates/issue.md`. Scrub any draft per
    `references/redaction-policy.md` before writing it to the workspace,
-   show the exact text, and post only after approval. `gh` cannot attach
+   show the exact text, and post only with specific owner authorization. `gh` cannot attach
    files; if a bundle exists, give your partner its path to attach in the
    browser.
-6. **Export** — only when your partner asks for a bundle; never build one
+6. **Export** — only with specific owner authorization for a bundle; never build one
    unprompted. If the intake goal was a bug report, say once that a
    scrubbed bundle is available on request, then wait. Ask the redaction
    level, stating what each includes: skeleton (no tool-result bodies),
@@ -72,7 +63,7 @@ Create a todo per step. Steps 5–7 run only on their stated condition.
 
 ## Quick reference
 
-All seven analysts always run. This table says which region to read
+Inspect the relevant dimensions inline. This table says which region to read
 yourself in step 3 and which findings to lead with in the verdict.
 
 | Complaint | Read first, lead with |
@@ -95,7 +86,7 @@ yourself in step 3 and which findings to lead with in the verdict.
   are not your partner's words. In a subagent transcript, "user" is the
   parent agent.
 - **No superpowers diagnosis.** Report §7 states involvement and stops.
-  Never name a defect in a skill or propose a change. Your partner
+  Propose a change only when supported by evidence; apply it only with explicit owner approval. Your partner
   pressing for a fix does not waive this; point at the issue step and
   mention that a bundle is available on request. No advice to your
   partner either.

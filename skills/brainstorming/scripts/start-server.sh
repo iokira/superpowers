@@ -17,7 +17,7 @@
 #   --foreground          Run server in the current terminal (no backgrounding).
 #   --background          Force background mode (overrides Codex auto-foreground).
 
-SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+SCRIPT_DIR="$(cd -P "$(dirname "$0")" && pwd)"
 
 require_flag_value() {
   if [[ $# -lt 2 || -z "${2:-}" || "${2:-}" == --* ]]; then

@@ -30,19 +30,9 @@ Thinking "skip TDD just this once"? Stop. That's rationalization.
 
 ## The Iron Law
 
-```
-NO PRODUCTION CODE WITHOUT A FAILING TEST FIRST
-```
+For new or changed behavior, write a failing test first, confirm the expected failure, implement the smallest change, then refactor while green. Reuse existing tests for behavior that already conforms. Select affected tests from changed files and dependencies, expanding scope when impact cannot be bounded. Use direct or structural checks for nonbehavioral changes.
 
-Write code before the test? Delete it. Start over.
-
-**No exceptions:**
-- Don't keep it as "reference"
-- Don't "adapt" it while writing tests
-- Don't look at it
-- Delete means delete
-
-Implement fresh from tests. Period.
+Preserve existing work. If implementation preceded a test, establish the missing behavior against a safe baseline or isolated fixture, then verify the fix. Never delete unrelated or pre-existing code to manufacture a red result.
 
 ## Red-Green-Refactor
 
@@ -182,15 +172,7 @@ Confirm:
 
 **Other tests fail?** Fix now.
 
-**"Other tests" means the project's suite, not just your file.** A
-green run of the test you wrote is not a green suite. Before you call
-the change done, run the project's test command (bare `pytest`,
-`npm test`, `cargo test` — whatever the repo uses) even when your task
-named only one test file. A scope statement in your task bounds the
-deliverable, not your verification. Any failure that run shows —
-including one you didn't cause — goes in your report by name; a red
-test you watched scroll past and didn't mention is a report falsified
-by omission.
+Run the relevant affected tests and any broader checks required by the project. Reuse valid evidence when inputs, dependencies and environment remain unchanged.
 
 ### REFACTOR - Clean Up
 
@@ -323,7 +305,7 @@ Never fix bugs without a test.
 ## Final Rule
 
 ```
-Production code → test exists and failed first
+New behavior requires RED-GREEN-REFACTOR; preserve existing conforming work.
 Otherwise → not TDD
 ```
 

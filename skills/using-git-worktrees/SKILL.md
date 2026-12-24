@@ -42,11 +42,7 @@ Report with branch state:
 
 **If `GIT_DIR == GIT_COMMON` (or in a submodule):** You are in a normal repo checkout.
 
-Has the user already indicated their worktree preference in your instructions? If not, ask for consent before creating a worktree:
-
-> "Would you like me to set up an isolated worktree? It protects your current branch from changes."
-
-Honor any existing declared preference without asking. If the user declines consent, work in place and skip to Step 2.
+Reuse a valid isolated workspace when it has the actual integration baseline. Otherwise create one according to the project preference without routine confirmation. Preserve existing work and verify the base commit before editing.
 
 ## Step 1: Create Isolated Workspace
 
@@ -123,35 +119,11 @@ cd "$worktree_path"
 
 ## Step 2: Project Setup
 
-Auto-detect and run appropriate setup:
-
-```bash
-# Node.js
-if [ -f package.json ]; then npm install; fi
-
-# Rust
-if [ -f Cargo.toml ]; then cargo build; fi
-
-# Python
-if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
-if [ -f poetry.lock ] || grep -q '\[tool\.poetry\]' pyproject.toml 2>/dev/null; then poetry install; fi
-
-# Go
-if [ -f go.mod ]; then go mod download; fi
-```
+Initialize the pinned submodule in the checkout or worktree using `git submodule update --init --recursive` when the project has submodules. Resolve helper paths through the physical skill directory. Install only the dependencies required by the project.
 
 ## Step 3: Verify Clean Baseline
 
-Run tests to ensure workspace starts clean:
-
-```bash
-# Use project-appropriate command
-npm test / cargo test / pytest / go test ./...
-```
-
-**If tests fail:** Report failures, ask whether to proceed or investigate.
-
-**If tests pass:** Report ready.
+Run the applicable baseline checks. Investigate setup failures and baseline-test failures independently, preserving existing work. Reuse valid unchanged evidence and record unresolved failures before proceeding.
 
 ### Report
 
@@ -187,4 +159,4 @@ Ready to implement <feature-name>
 | "`git worktree add` is quicker than hunting for a native tool" | A native tool (e.g. `EnterWorktree`) owns placement, branching, and cleanup. Bypassing it is the #1 mistake — it creates phantom state your harness can't see or manage. |
 | "The worktree directory is surely ignored already" | Run `git check-ignore`. An unignored worktree directory commits the whole tree into the repo. |
 | "Any directory name works" | Explicit instructions beat an existing project-local directory, which beats the `.worktrees/` default. |
-| "The workspace is fresh — baseline tests can wait" | A dirty baseline makes every later failure ambiguous. Run the tests now; proceeding past failures is your human partner's call. |
+| "The workspace is fresh — baseline tests can wait" | Investigate baseline failures independently and preserve their evidence. |

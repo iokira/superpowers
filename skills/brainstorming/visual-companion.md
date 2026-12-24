@@ -32,10 +32,12 @@ The server watches a directory for HTML files and serves the newest one to the b
 
 ## Starting a Session
 
+Resolve `SKILL_DIR` to the physical directory containing this guide, for example with `cd -P "$(dirname "$SKILL_FILE")" && pwd -P`. Use absolute script paths through symlinked skills.
+
 ```bash
 # Start AFTER the user approves the companion. --open auto-opens their browser on
 # the first screen; --project-dir persists mockups and enables same-port restart.
-bash scripts/start-server.sh --project-dir /path/to/project --open
+bash "$SKILL_DIR/scripts/start-server.sh" --project-dir /path/to/project --open
 
 # Returns: {"type":"server-started","port":52341,
 #           "url":"http://localhost:52341/?key=ab12…",
@@ -62,7 +64,7 @@ without repeating it.
 **Claude Code:**
 ```bash
 # Default mode works — the script backgrounds the server itself.
-bash scripts/start-server.sh --project-dir /path/to/project --open
+bash "$SKILL_DIR/scripts/start-server.sh" --project-dir /path/to/project --open
 ```
 
 On Windows, the script auto-detects and switches to foreground mode (which blocks the tool call). Use `run_in_background: true` on the Bash tool call so the server survives across conversation turns, then read `$STATE_DIR/server-info` on the next turn to get the URL and port.
@@ -71,14 +73,14 @@ On Windows, the script auto-detects and switches to foreground mode (which block
 ```bash
 # Codex reaps background processes. The script auto-detects CODEX_CI and
 # switches to foreground mode. Run it normally — no extra flags needed.
-bash scripts/start-server.sh --project-dir /path/to/project --open
+bash "$SKILL_DIR/scripts/start-server.sh" --project-dir /path/to/project --open
 ```
 
 **Gemini CLI:**
 ```bash
 # Use --foreground and set is_background: true on your shell tool call
 # so the process survives across turns
-bash scripts/start-server.sh --project-dir /path/to/project --open --foreground
+bash "$SKILL_DIR/scripts/start-server.sh" --project-dir /path/to/project --open --foreground
 ```
 
 **Copilot CLI:**
@@ -87,7 +89,7 @@ bash scripts/start-server.sh --project-dir /path/to/project --open --foreground
 # server survives across turns. Keep --foreground so the harness, not the
 # script, owns backgrounding. The launcher is a .sh, so invoke it via bash
 # (on Windows, call Git Bash's bash.exe from the PowerShell tool).
-bash scripts/start-server.sh --project-dir /path/to/project --open --foreground
+bash "$SKILL_DIR/scripts/start-server.sh" --project-dir /path/to/project --open --foreground
 ```
 
 **Cursor:**
@@ -96,21 +98,12 @@ bash scripts/start-server.sh --project-dir /path/to/project --open --foreground
 # to foreground mode. Set block_until_ms: 0 on the Shell tool call so the
 # server survives across turns, then read <project>/.superpowers/brainstorm/<session>/state/server-info
 # on the next turn (or capture server-started JSON if already emitted) for url, screen_dir, and state_dir.
-bash scripts/start-server.sh --project-dir /path/to/project --open
+bash "$SKILL_DIR/scripts/start-server.sh" --project-dir /path/to/project --open
 ```
 
 **Other environments:** The server must keep running in the background across conversation turns. If your environment reaps detached processes, use `--foreground` and launch the command with your platform's background execution mechanism.
 
-If the URL is unreachable from your browser (common in remote/containerized setups), bind a non-loopback host:
-
-```bash
-bash scripts/start-server.sh \
-  --project-dir /path/to/project \
-  --host 0.0.0.0 \
-  --url-host localhost
-```
-
-Use `--url-host` to control what hostname is printed in the returned URL JSON.
+The companion accepts loopback binds only. If local access is unavailable, use a runnable ChatGPT HTML/CSS/JavaScript prototype and preserve the same design review boundaries. No external branding or telemetry requests are made.
 
 ## The Loop
 
