@@ -35,6 +35,12 @@ Follow the project approval boundaries. Resolve ordinary technical
 choices independently and ledger material rulings. Stop an affected
 operation when a reserved decision or unresolved safety boundary requires it.
 
+## When to Use
+
+- You have a plan from superpowers:writing-plans to execute inline.
+- The plan's tasks can be followed in order in the current session.
+- Use the ledger to recover progress if the session is interrupted.
+
 ## The Process
 
 ```dot
