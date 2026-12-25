@@ -1,25 +1,17 @@
 ---
 name: executing-plans
-description: Use when executing an implementation plan in the current session as the implementer yourself — your human partner chose inline execution, or no subagent tool is available
+description: Use when executing an implementation plan inline in the current session
 ---
 
 # Executing Plans
 
-Execute the plan yourself, task by task, in this session: no implementer
-subagent per task, no reviewer per task. One fresh-context review of the
-whole branch at the end.
+Execute the plan yourself, task by task, in this session. Keep native task
+briefs and the progress ledger. Self-review ordinary changes. Use a native
+independent review context for consequential changes, selecting the lowest
+adequate model and effort under the project risk rules.
 
-**Why inline:** Subagent-driven development pays for a fresh implementer
-and a fresh reviewer on every task, each re-reading the codebase from zero.
-Inline execution pays for one context (yours) plus one reviewer at the end.
-What it gives up is a fresh context per task and a second pair of eyes per
-task. This skill keeps what those two things bought, by other means: the
-brief is the spec, the ledger is your memory, TDD is the per-task gate, and
-the final reviewer is the second pair of eyes.
-
-**Core principle:** The plan already did the thinking. Execute it exactly,
-prove each step with a test you watched fail and then pass, and leave a
-record that survives your own forgetting.
+**Core principle:** Follow the settled plan, verify new behavior with
+RED-GREEN-REFACTOR, reuse applicable evidence and leave a durable ledger.
 
 **Never on main:** if you are on `main` or `master`, your first action is
 to create a branch for this plan (see Setup). No commit of this plan lands
@@ -29,9 +21,8 @@ on main unless your human partner explicitly asked for main.
 ledger and the tool results carry the record.
 
 **Continuous execution:** Do not pause to check in with your human partner
-between tasks. They chose inline execution to spend less, not to answer
-"should I continue?" after every task. Execute all tasks from the plan
-without stopping.
+between tasks. Execute all tasks from the plan without routine check-ins. Follow the
+project approval boundaries and stop for actual reserved decisions.
 
 **Rulings, not stalls.** Conflicts, ambiguities, plan defects — decide them.
 The spec is the binding authority, the plan is its argument, and your
@@ -40,28 +31,9 @@ as `Ruling: <what you decided> — <why> — <what it costs if wrong>`, and keep
 going. Deviating from the plan without a ledgered ruling is a decision made
 in secret.
 
-Four things stop you, and only these: an irreversible or destructive
-operation; a security-sensitive action; a side effect outside this worktree
-that norms say you ask about first (a merge, a push to a shared branch, a
-publish); and a plan so broken that every path forward is a guess. For
-those, stop and ask.
-
-## When to Use
-
-- You have a plan from superpowers:writing-plans and your human partner
-  chose inline execution at the handoff.
-- Your harness has no subagent tool (see the per-platform references in
-  `../using-superpowers/references/`). Never fabricate a dispatch; run
-  the plan here.
-- Tasks are mostly independent — the same precondition as
-  superpowers:subagent-driven-development.
-
-A fully specified plan makes inline execution transcription plus testing:
-it runs well on a mid-tier session model, and the one place the most
-capable model earns its cost is the final review, which this skill
-dispatches separately. Tell your human partner so when they choose inline.
-
-Use inline execution for this workflow. Use a fresh independent review context only for consequential changes, selecting the lowest adequate model and effort. Ordinary changes receive self-review. Follow the project risk classification.
+Follow the project approval boundaries. Resolve ordinary technical
+choices independently and ledger material rulings. Stop an affected
+operation when a reserved decision or unresolved safety boundary requires it.
 
 ## The Process
 
@@ -72,7 +44,7 @@ digraph process {
     subgraph cluster_per_task {
         label="Per Task";
         "task-start: brief + BASE; read the brief" [shape=box];
-        "Work the steps in order: TDD, run every verification, read every output" [shape=box];
+        "Work steps in order: TDD for new behavior, applicable checks and evidence" [shape=box];
         "Step output matches plan's Expected?" [shape=diamond];
         "Plan wrong? Rule and ledger. Code wrong? systematic-debugging" [shape=box];
         "Commit as the plan's commit steps say" [shape=box];
@@ -83,24 +55,24 @@ digraph process {
     "Setup: worktree, workspace + ledger, read plan + spec, pre-flight scan" [shape=box];
     "More tasks remain?" [shape=diamond];
     "Final whole-branch review (independent reviewer for consequential changes; otherwise self-review)" [shape=box];
-    "Re-grade, then: Critical/Important → ONE fix pass, each fix RED→GREEN + green suite; Minor → ledger" [shape=box];
+    "Re-grade, then: Critical/Important → ONE fix pass, each fix RED→GREEN + affected checks; Minor → ledger" [shape=box];
     "Final review clean: retain the plan ledger" [shape=box];
     "Use superpowers:finishing-a-development-branch" [shape=box style=filled fillcolor=lightgreen];
 
     "Setup: worktree, workspace + ledger, read plan + spec, pre-flight scan" -> "task-start: brief + BASE; read the brief";
-    "task-start: brief + BASE; read the brief" -> "Work the steps in order: TDD, run every verification, read every output";
-    "Work the steps in order: TDD, run every verification, read every output" -> "Step output matches plan's Expected?";
+    "task-start: brief + BASE; read the brief" -> "Work steps in order: TDD for new behavior, applicable checks and evidence";
+    "Work steps in order: TDD for new behavior, applicable checks and evidence" -> "Step output matches plan's Expected?";
     "Step output matches plan's Expected?" -> "Plan wrong? Rule and ledger. Code wrong? systematic-debugging" [label="no"];
-    "Plan wrong? Rule and ledger. Code wrong? systematic-debugging" -> "Work the steps in order: TDD, run every verification, read every output";
+    "Plan wrong? Rule and ledger. Code wrong? systematic-debugging" -> "Work steps in order: TDD for new behavior, applicable checks and evidence";
     "Step output matches plan's Expected?" -> "Commit as the plan's commit steps say" [label="yes, last step"];
     "Commit as the plan's commit steps say" -> "Completion contract met?";
-    "Completion contract met?" -> "Work the steps in order: TDD, run every verification, read every output" [label="no - finish the task"];
+    "Completion contract met?" -> "Work steps in order: TDD for new behavior, applicable checks and evidence" [label="no - finish the task"];
     "Completion contract met?" -> "task-done: run tests, ledger the result; mark todo complete" [label="yes"];
     "task-done: run tests, ledger the result; mark todo complete" -> "More tasks remain?";
     "More tasks remain?" -> "task-start: brief + BASE; read the brief" [label="yes"];
     "More tasks remain?" -> "Final whole-branch review (independent reviewer for consequential changes; otherwise self-review)" [label="no"];
-    "Final whole-branch review (independent reviewer for consequential changes; otherwise self-review)" -> "Re-grade, then: Critical/Important → ONE fix pass, each fix RED→GREEN + green suite; Minor → ledger";
-    "Re-grade, then: Critical/Important → ONE fix pass, each fix RED→GREEN + green suite; Minor → ledger" -> "Final review clean: retain the plan ledger";
+    "Final whole-branch review (independent reviewer for consequential changes; otherwise self-review)" -> "Re-grade, then: Critical/Important → ONE fix pass, each fix RED→GREEN + affected checks; Minor → ledger";
+    "Re-grade, then: Critical/Important → ONE fix pass, each fix RED→GREEN + affected checks; Minor → ledger" -> "Final review clean: retain the plan ledger";
     "Final review clean: retain the plan ledger" -> "Use superpowers:finishing-a-development-branch";
 }
 ```
@@ -196,13 +168,12 @@ never in a call of its own.
 ### 2. Work the steps
 
 The plan's steps are already in RED-GREEN order; follow them in that
-order under superpowers:test-driven-development, loaded at setup. A test
-step's code is written first and run first. Watching it fail is a step,
-not a formality — a test that passes before the implementation exists is
-a finding about the test.
+order under superpowers:test-driven-development, loaded at setup. For new
+behavior, write and run the failing test first. Reuse existing conforming tests
+for unchanged behavior and direct checks for nonbehavioral changes.
 
-Every step that runs a command has an `Expected:` line. Run the command,
-read its output, and compare. Three outcomes:
+Every step that runs a command has an `Expected:` line. Run the command or
+inspect valid unchanged evidence, then compare the result. Three outcomes:
 
 - **Matches.** Next step.
 - **The code is wrong.** Use superpowers:systematic-debugging. Find the
@@ -223,8 +194,8 @@ Before a task's ledger line, all of the following are true, with evidence
 in this session — not inferred from the diff looking right:
 
 - Every test the brief names exists and has valid evidence for the current inputs, dependencies, environment and condition.
-- The final test run for the task passed — `task-done` is that run, and
-  it writes the command, exit status, summary line, and log filename into the ledger line.
+- `task-done` ran the required verification command successfully and recorded its result. Reuse other valid evidence.
+
 - Every `Expected:` line in the brief was compared against real output.
 - Every deviation from the brief has a `Ruling:` line in the ledger.
 
@@ -275,15 +246,13 @@ because the spec was silent has graded the spec, not the effect. Then:
   the fix pass, and never become rulings — a ruling is a decision about a
   conflict, not a note that you declined a polish suggestion.
 
-Fix the Critical and Important findings yourself — you are the
-implementer here — in ONE pass. Each fix is verified by TDD, not by a
-second reviewer: write the test that reproduces the finding, watch it
-fail, make it pass, then run the whole suite. Record each in the ledger as
-`Final: fixed <finding> — <test name> RED→GREEN, suite <N>/<N>`. A fix
-without a test that failed first is not verified; a suite that is not
-green after the pass means the pass is not over. Do not dispatch a
-re-review: it would re-read a diff whose covering tests already answer
-"addressed" and whose suite run already answers "broke nothing".
+Fix Critical and Important findings in one pass. For changed behavior,
+reproduce the finding, implement the fix and verify it. Run affected checks,
+expanding scope if impact cannot be bounded. Reuse unchanged valid evidence.
+Record the test command and result in the ledger as
+`Final: fixed <finding> — <test name> RED→GREEN, checks: <result>`.
+Re-review consequential changes when the fix changes the risk or the
+original review no longer covers the actual diff.
 
 A finding you decide not to fix is a ruling — `Final: Ruling: <finding> —
 <why the code stands> — <cost if wrong>` — and reaches your human partner
@@ -309,11 +278,11 @@ Use superpowers:finishing-a-development-branch.
 | "They said implement it, and the repo is on main, so main is fine" | The request is to do the work, not where to put it. Branch first; they merge when they're ready. |
 | "I remember what Task N says" | You remember a summary. The brief has the exact values. Read it. |
 | "The plan's code is right, skip watching the test fail" | A test you never saw fail proves nothing. It is one step. Run it. |
-| "I'll run the full suite at the end instead of per step" | Per-step runs are how you learn which step broke it. The end-of-task run is the contract, not a substitute. |
+| "I will skip affected checks" | Run the checks required by the task and reuse only applicable evidence. |
 | "The plan is wrong here, I'll just do the right thing" | Do the right thing and ledger the ruling. Unledgered deviation is a decision made in secret. |
 | "I'll write the ledger lines after a few tasks" | Compaction does not wait for a convenient moment. One line per task, in the same message as the commit. |
-| "Let me check in before the next task" | They chose inline to spend less. Progress prompts spend their time instead. Only the four stops stop you. |
-| "I read my own diff carefully; the final reviewer is redundant" | Same author, same blind spots. The reviewer is the only fresh context this run buys. |
+| "Let me check in before the next task" | Continue unless a reserved decision or actual blocker requires a pause. |
+| "I read my own diff carefully; the final reviewer is redundant" | Consequential changes require independent review. Ordinary changes use self-review. |
 | "Tests should pass, the change was trivial" | "Should" is not evidence. The contract requires the command and its output. |
 | "Subagents are slow and expensive, I'll skip the final review too" | Inline already removed the per-task reviewers. Use independent review for consequential changes and self-review otherwise. |
 | "The reviewer said Minor, so it's Minor" | The label graded the spec's silence. Grade what the person gets. Re-grade, then gate. |

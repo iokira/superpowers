@@ -1,13 +1,13 @@
 ---
 name: finishing-a-development-branch
-description: Use when implementation is complete, all tests pass, and you need to decide how to integrate the work
+description: Use when implementation is complete and you need to follow the project integration procedure
 ---
 
 # Finishing a Development Branch
 
 ## Overview
 
-**Core principle:** Verify tests → Detect environment → Present options → Execute choice → Clean up.
+**Core principle:** Verify applicable evidence → Detect environment → Follow project integration → Clean up task-owned work.
 
 **Announce at start:** "I'm using the finishing-a-development-branch skill to complete this work."
 
@@ -28,25 +28,22 @@ end your turn with the file list and the question.
 
 ## Step 1: Verify Tests
 
-Run the project's full test suite (`npm test` / `cargo test` / `pytest` / `go test ./...`).
+Run the project-defined checks for the actual change. Select affected
+checks from changed files and dependencies, expanding scope when impact
+cannot be bounded. Reuse successful evidence when inputs, dependencies,
+environment and verified conditions are unchanged.
 
-**If tests fail**, report the failures and stop — the menu comes after a green suite:
-
-```
-Tests failing (<N> failures). Must fix before completing:
-
-[Show failures]
-```
-
-**If tests pass:** continue to Step 2.
+Investigate failures in the required checks and resolve material failures
+before integration. Record the scope and actual results. An unrelated
+failure does not by itself require running or fixing the entire project.
 
 ## Step 2: Detect Environment
 
 ```bash
 GIT_DIR=$(cd "$(git rev-parse --git-dir)" 2>/dev/null && pwd -P)
 GIT_COMMON=$(cd "$(git rev-parse --git-common-dir)" 2>/dev/null && pwd -P)
-# Capture now, while still inside the workspace — Step 5 changes directory
-# before cleanup (Step 6) needs this value
+# Capture now, while still inside the workspace — integration may change directory
+# before cleanup needs this value
 WORKTREE_PATH=$(git rev-parse --show-toplevel)
 ```
 
@@ -57,11 +54,11 @@ git status --porcelain -uall
 ```
 
 If it prints anything, the worktree cannot be cleaned up until your human
-partner decides what happens to those files (see Step 6). Tests and the
+partner decides what happens to those files (see Cleanup). Tests and the
 chosen integration can still go ahead.
 
 Superpowers' own plan workspaces and persisted brainstorm sessions ignore
-themselves, so `git status` omits them and Step 6's `git worktree remove`
+themselves, so `git status` omits them and a later `git worktree remove`
 deletes them without refusing. From the top of the worktree, check for
 surviving directories there too:
 
@@ -72,15 +69,10 @@ find .superpowers/sdd .superpowers/brainstorm -mindepth 1 -maxdepth 1 -type d 2>
 Each printed directory (an unfinished or sibling plan workspace, or a
 persisted `--project-dir` brainstorm session) counts alongside the
 `git status` listing above and stops cleanup until your human partner
-decides (see Step 6).
+decides (see Cleanup).
 
-This determines which menu to show and how cleanup works:
-
-| State | Menu | Cleanup |
-|-------|------|---------|
-| `GIT_DIR == GIT_COMMON` (normal repo) | Standard 3 options | No worktree to clean up |
-| `GIT_DIR != GIT_COMMON`, named branch | Standard 3 options | Provenance-based (see Step 6) |
-| `GIT_DIR != GIT_COMMON`, detached HEAD | Reduced 2 options (no merge) | Externally managed — leave in place |
+Use the detected environment to determine which workspace, if any, this
+task owns. Follow the project integration procedure.
 
 ## Integration
 

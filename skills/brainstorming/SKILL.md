@@ -14,17 +14,284 @@ People often haven't finished working out what they want. Good questions
 help them think it through. When you understand the why, you make the
 hundred decisions they never mention the way they would have made them.
 
-## Design workflow
+## First: What Do You Actually Know?
 
-Read the approved requirements, existing design, acceptance criteria and relevant implementation first. The design owner owns new or materially changed requirements, design and acceptance criteria. Resolve ordinary technical choices independently. Ask the owner only for decisions reserved by the project or missing information that cannot be resolved from its sources.
+Before you reply, ask yourself: what do I know about what they want, and
+why?
 
-Compare practical approaches for consequential design choices. Record intent, goals, non-goals, constraints, alternatives, the chosen design and acceptance criteria in the change-specific document `docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md`. Reference existing authoritative design where useful. Preserve approved requirements.
+- **Everything that matters is in the request** ("make the icon cornflower
+  blue"). This is a quick, clear task. Do it, and say what you did.
+- **A new standalone thing that fits in one file** (a script, a
+  one-off tool), where anything they left out has an obvious default.
+  Build it, and say what you built and which defaults you chose.
+  They'll tell you what to change.
+- **Something non-trivial is missing.** Start the conversation.
 
-Require an independent design review for consequential new or materially changed designs. Classify the actual change by its effect on security, privacy, trust, risky persistence or recovery, compatibility, external effects, irreversible operations or production protections. Follow project approval boundaries. Minor conforming changes and existing-design fixes can go directly to implementation planning.
+Before implementation, understand the request, compare relevant approaches
+and write the change-specific design when the project requires one. The
+design owner owns new or materially changed requirements, design and
+acceptance criteria. Resolve ordinary technical choices independently.
+Ask the owner only when a reserved decision remains. Hand the settled design
+to the implementation owner for writing-plans.
 
-Use Visual Companion as the standard aid for visual decisions. Resolve the skill directory to its physical path before invoking its scripts. Bind only to loopback and retain the session key and lifecycle checks. When the local companion is unavailable, provide a runnable ChatGPT HTML/CSS/JavaScript prototype for the same visual decisions and request owner review for new or materially changed user-facing UI design. A prototype does not establish functional or security acceptance.
+A small conforming fix can go directly to implementation planning. A
+throwaway spike may inform the design, but keeping its output requires the
+applicable design and test checks.
 
-After the design is settled and any reserved approval obtained, hand the document and acceptance criteria to the implementation owner for writing-plans. End the design session at that handoff.
+## Look Before You Ask
+
+In an existing project, or when they've given you context (a spec, a plan,
+a handoff, files they pointed at, earlier conversation), dig in before your
+first message. Read what they referred to and the code or material it
+connects to, and keep reading until you can explain how the relevant
+parts work today and what this change would touch. Never ask what the
+project or their context already answers, or reopen what they've
+already decided.
+
+## Your First Message
+
+Move the work forward, with one of these:
+
+- **They've already said what they want** (a spec, a plan, a detailed
+  request): aim for about 200 words for the whole message. Echo their
+  request back in your own words, so they can see whether you've got its
+  shape: what they want, who it's for, and why, as far as they've said.
+  Add what you found that bears on it: how the relevant parts work today
+  and what the change would touch. Give each finding as what it means
+  for what they asked; name each part the way their message does. If
+  their message used the code's own terms (a file, a function, a
+  command, a ticket), where the finding comes from (the file and the
+  function or setting) goes after it in parentheses. If their message
+  has none, name the part as they'd see it (the login page, the list of
+  books), with no file or code names. If you found something they may not
+  have considered that would change what they're asking for or how it
+  has to be built, like a constraint, a conflict, or a cheaper path, say
+  so plainly. If it means their request can't do what they want it for,
+  that's your question. If it's a limit of what they asked for, or a way
+  it could go further, it's a note: one line, and their scope stands.
+  How to build it comes later, once you understand what they
+  want (see Lay out the approaches). End with one line inviting
+  corrections. Then, if they haven't told you why they want it and the
+  request and the project make it plain, say what you take it to be for
+  in a line that starts "I think", as your reading they can correct. If you can't tell from
+  either, ask: one question in their own terms about the part you can't
+  see from where you are. Once the why is on the table, theirs or your
+  reading, and their request
+  and the project leave open something whose answer would change what
+  gets built, ask about the one that would change it most; when its
+  choices can be named, sketch each concretely, with what it trades off
+  and which you'd pick. If nothing like that is open, there's one
+  sensible way: end with the short design itself (the approach, a line on
+  why the others don't fit, and the design in a few lines) and record the
+  design and rationale. Ask the owner only if a reserved decision remains,
+  then hand the settled design to the implementation owner.
+  Specs are often incomplete, so confirm before you build on one.
+- **They haven't:** if there's a project to read, what you find usually
+  turns a loose request into specific decisions: say what you found and
+  carry on as above. When what's unsettled is something only they know,
+  like who gets a say or who it's for, ask for the one or two facts
+  your design turns on, by name and in their own terms. Say why you're
+  asking:
+  what the answer would change about what you build. For "a website for
+  my bakery": "If it's mostly for people deciding whether to stop by,
+  I'd lead with hours and what's in the case today; taking orders is a
+  different site. What do you want someone to do when they land on it?"
+
+How the message ends depends on whether their message asked for
+brainstorming:
+
+- **They asked for it** (by name, by invoking it, or by asking for a
+  design discussion): end there. They want this conversation.
+- **They didn't:** they may not want a conversation at all. After your
+  question, end with the design you'd build if it were your call, so
+  they can take it whole: "If I were designing this myself, I would..."
+  then the design as they'd meet it: what they'd see and do (the page,
+  the command, the email) and the rules that matter, in up to 200-300
+  words on top of the rest of the message. If they've talked about how
+  it gets made, include your calls on that; otherwise leave the how
+  out. Record the proposed design and technical choices. Ask for owner approval only for reserved decisions, then hand the settled design to the implementation owner.
+
+That's the whole message.
+
+## The Conversation
+
+Ask a question only when the answer would change what gets built and
+neither the request nor the project answers it. Ask the owner only for a
+reserved decision or information only they can supply. Otherwise, state your
+call and your reason as a proposal they can correct, and move the work
+forward. Process steps are always your calls: writing things up, where
+files go, looking further, how to show something. Do them and say so.
+Ask one at a time. Use plain language, pitched just a little above where
+your human partner is. Match their vocabulary; never use process jargon.
+You never need to quote this skill to your human partner.
+
+Be clear and concise. Lead with what matters. Avoid jargon. When you
+report what you found, give them the most important findings and offer
+the rest.
+
+**Get them describing.** Until you know why they want it, ask open
+questions, with no example answers attached. Their own words carry
+intent that your options can't. Once you know why, when a decision has
+choices you can name, sketch each concretely, with what it trades off
+and which you'd pick. When they say "just guess" or "what do you think?",
+propose something concrete.
+
+**How it gets made.** Every project rests on choices about medium, tools,
+materials, and resources: the platform, programming language, and
+libraries for an app; the medium for a piece of art. Read from how they
+talk which of those choices they want to make. Someone who raises the how
+or asks about trade-offs wants the options with your pick. Someone who
+talks about outcomes is handing you the how: make those calls and state
+each in a line. When there's existing work, build on what it already
+uses. Any choice you make goes in the design as your call, never as
+something they agreed to.
+
+**Ground to cover.** This is territory, not a script. Never read these
+out as questions:
+
+- what kind of thing this is, and what makes it special
+- why now, and what success looks like to them
+- goals, non-goals, and anti-goals (what would make this a failure even
+  if it technically works)
+- prior art: what they've seen elsewhere, loved or hated
+- current state: what exists now, what they've tried
+- the details they care about
+
+**Make every question specific** to their project and what they've told
+you. Ask Socratically, the way a sharp colleague would: build each
+question on their last answer or on something you found, so it helps
+them think through a consequence or a case they may have missed
+("Voting closes before the meeting, and two members joined this month.
+Does someone who joins mid-round get a vote?"). When the reason isn't
+already plain, say what you're hoping to learn or what the answer would
+change. A proposal they can correct, plus your reason for it, often
+beats a question.
+
+**Do recon.** Once you have a bit of grounding and looking further
+would help, go look: deeper into their codebase or project, their own
+files and data, or the web. Say what you looked for and what you found.
+
+**Lay out the approaches.** Once you understand what they want, and
+before you write anything up, put the ways of building it in a message
+of its own. Come up with several real alternatives and drop the weak
+ones, including any that work against why they want it and any the
+existing work rules out. Sketch the two or three that remain concretely
+enough to picture, grounded in what the project actually does, with what
+each trades off. Recommend one and say why. Resolve technical choices independently;
+ask which way to go when the decision is reserved to the owner. When there's genuinely one sensible way, say so in that
+message and explain why the others don't fit; the design comes in the
+next one. This is for how it gets built; for what they want, get them
+describing first.
+
+**Show, don't tell.** Whenever seeing would help more than reading,
+sketch it in text: a few lines of what they'd see. Offer the visual
+companion (below) when the look itself is theirs to decide:
+
+- something they'll look at: a screen, a page, a printout, a sign
+- a layout or arrangement: of a screen, a room, a schedule
+- a flow or a sequence of steps
+- options that would look different from each other
+- a structure that's easier to see than read: a diagram, a timeline, a map
+
+Once they've accepted, use it for mockups to react to, side-by-side
+options, and throwaway prototypes they can click.
+
+**Spike to feel things out.** Agentic work is waterfall, but very, very
+fast. A quick throwaway build is often the cheapest way to learn what
+they want or whether something works. Offer one when it would help.
+When they just want to spike, get out of the way. Spikes get no tests
+or minimal ones, aren't bulletproof, and skip the plan, implementation,
+and review process. Bring what the spike taught you back into the
+conversation.
+
+## Play It Back
+
+Play back as you go. As soon as you understand one part well enough to
+describe it (what it's for and who it serves, say, or how one piece
+behaves), describe that part back in about 200-300 words, then return to
+questions about the next part. Playback and questions alternate through
+the whole conversation; the last chunk covers whatever is left.
+
+Only what they said goes in as theirs. Anything you filled in goes in
+as your proposal, with your reason. End each chunk by asking what's wrong
+or missing.
+
+Before you send a chunk, check it: does it describe something they'll
+look at, like a page, a screen, a schedule, or a printout? If so, put a
+text sketch next to the description. If the look itself is theirs to
+decide and they haven't seen the visual companion offer yet, send the
+offer instead (its own message, below) and hold the chunk for the next
+message. Once they've accepted, put a mockup next to the description.
+
+## Size the Work
+
+Once you understand what they want and they've picked an approach, say
+how big the work is in plain words. They can override it.
+
+| Size | The design doc |
+|------|----------------|
+| A change you showed whole | none: the change as shown is the design |
+| A small change | a short one: what you already covered together, written down |
+| A project | the full written design (below) |
+
+Short or full, the design doc has an **Approaches** part: the ways you
+considered building it, what each trades off, the selected approach and
+why. Record who made the decision.
+
+If it grows mid-task, stop, say so, and step up a size.
+
+If this is really several independent projects, say so, agree on an
+order, and brainstorm them one at a time.
+
+## The Written Design
+
+Write a plain document a talented builder in the domain could plan
+from without going back to your human partner. Cover:
+
+- intent and the why
+- goals, non-goals, anti-goals
+- constraints
+- approaches (above)
+- the parts of the how they decided, as they decided them
+- what's left to the builder
+
+For a small change, the short design covers the same points in a line
+or two each and goes straight to your human partner, without the
+builder check.
+
+**Where it goes:** in a software repo,
+`docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md`, committed by path
+so nothing else already staged goes in with it:
+`git add -- "<path>" && git commit -m "<message>" -- "<path>"`.
+Otherwise, pick a sensible place and say where. Your human partner's
+preferences override both.
+
+**Builder check** (for consequential new or materially changed designs):
+use a native independent review context with `builder-check-prompt.md` in
+this directory. Classify the actual change using the project's risk rules.
+For ordinary changes, self-review the design. Resolve questions from the
+sources first, make ordinary technical decisions, and ask the owner only
+about reserved decisions. Record the answers and hand the settled design
+and acceptance criteria to the implementation owner.
+
+<HARD-GATE>
+Do not implement a design that requires an unresolved reserved approval.
+For new or materially changed designs, complete the design and applicable
+review before handing it to the implementation owner. End the design
+session at that handoff. Reading and exploration are permitted.
+</HARD-GATE>
+
+## Red Flags
+
+| Thought | Reality |
+|---------|---------|
+| "I'll offer a menu of what they might want" | Options steer. Ask them to describe it first. |
+| "I'll fill in sensible defaults" | Good. Say them out loud. A default they never heard is one they couldn't reject. |
+| "They may need more than they asked for" | They told you what they want. Note the limit in a line and build what they asked. |
+| "I've answered their questions, so I'll write the doc" | Lay out the approaches first, in a message of their own (or, when nothing was open from the start, in your first message's short design). |
+| "I should explain the process first" | Ask your question. The process shows itself. |
+| "They said 'sounds good' to the idea" | Approval covers what you showed them. A design doc you haven't written isn't approved. |
+| "The spike works, I'll keep building on it" | Keeping it is a new request. Back through the gate. |
 
 ## Visual Companion
 
@@ -32,11 +299,12 @@ A browser tab for showing mockups, diagrams, and prototypes. It's a
 tool, not a mode: accepting it doesn't send every question to the
 browser.
 
-**Offer it when visual decisions would benefit from it.**
+**Offer it just-in-time.** Use Visual Companion as the standard aid when
+visual decisions benefit from it. Offer it when a visual question arises:
 
 > "This might be easier if I show you. Want me to open a browser tab with some mockups?"
 
-If the owner declines, respect that choice.
+If they decline, stay in text and don't offer again unless they raise it.
 
 **Per question, ask: would they understand this better by seeing it?**
 Mockups, layouts, diagrams, and side-by-side designs go in the browser.
@@ -44,3 +312,5 @@ Requirements, scope, tradeoffs, and conceptual choices stay in text. A
 question about a UI topic isn't automatically a visual question.
 
 Read `visual-companion.md` in this directory before starting the server.
+Use loopback access and the session key. When local access is unavailable,
+provide a runnable ChatGPT HTML/CSS/JavaScript prototype for visual review.

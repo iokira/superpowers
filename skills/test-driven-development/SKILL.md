@@ -9,24 +9,21 @@ description: Use when implementing any feature or bugfix, before writing impleme
 
 Write the test first. Watch it fail. Write minimal code to pass.
 
-**Core principle:** If you didn't watch the test fail, you don't know if it tests the right thing.
+**Core principle:** Observe the expected failure for new behavior. Reuse valid evidence for existing conforming behavior.
 
 **Violating the letter of the rules is violating the spirit of the rules.**
 
 ## When to Use
 
-**Always:**
+**For new or changed behavior:**
 - New features
 - Bug fixes
 - Refactoring
 - Behavior changes
 
-**Exceptions (ask your human partner):**
-- Throwaway prototypes
-- Generated code
-- Configuration files
-
-Thinking "skip TDD just this once"? Stop. That's rationalization.
+Use direct or structural checks for nonbehavioral changes, generated code and
+throwaway prototypes. Apply TDD to changed behavior, including configuration
+that changes behavior. No routine owner permission is needed.
 
 ## The Iron Law
 
@@ -42,7 +39,7 @@ digraph tdd_cycle {
     red [label="RED\nWrite failing test", shape=box, style=filled, fillcolor="#ffcccc"];
     verify_red [label="Verify fails\ncorrectly", shape=diamond];
     green [label="GREEN\nMinimal code", shape=box, style=filled, fillcolor="#ccffcc"];
-    verify_green [label="Verify passes\nAll green", shape=diamond];
+    verify_green [label="Verify affected checks\nGreen", shape=diamond];
     refactor [label="REFACTOR\nClean up", shape=box, style=filled, fillcolor="#ccccff"];
     next [label="Next", shape=ellipse];
 
@@ -113,7 +110,8 @@ Confirm:
 - Failure message is expected
 - Fails because feature missing (not typos)
 
-**Test passes?** You're testing existing behavior. Fix test.
+**Test passes?** Check whether existing behavior already conforms. Reuse a
+valid test; otherwise identify the missing behavior the test should detect.
 
 **Test errors?** Fix error, re-run until it fails correctly.
 
@@ -278,20 +276,20 @@ Before marking work complete:
 
 - [ ] New or changed behavior has relevant test coverage
 - [ ] Observed the expected failure for new or changed behavior
-- [ ] Each test failed for expected reason (feature missing, not typo)
+- [ ] New behavior failed for the expected reason (feature missing, not typo)
 - [ ] Wrote minimal code to pass each test
-- [ ] All tests pass
+- [ ] Affected and project-required checks pass, with valid unchanged evidence reused
 - [ ] Output pristine (no errors, warnings)
 - [ ] Tests use real code (mocks only if unavoidable)
 - [ ] Edge cases and errors covered
 
-Can't check all boxes? You skipped TDD. Start over.
+For existing conforming behavior or nonbehavioral changes, use the applicable checks above. Investigate gaps without deleting unrelated work.
 
 ## When Stuck
 
 | Problem | Solution |
 |---------|----------|
-| Don't know how to test | Write wished-for API. Write assertion first. Ask your human partner. |
+| Don't know how to test | Write wished-for API. Write assertion first. Inspect the existing design and resolve technical choices; ask only for reserved decisions. |
 | Test too complicated | Design too complicated. Simplify interface. |
 | Must mock everything | Code too coupled. Use dependency injection. |
 | Test setup huge | Extract helpers. Still complex? Simplify design. |
@@ -300,7 +298,7 @@ Can't check all boxes? You skipped TDD. Start over.
 
 Bug found? Write failing test reproducing it. Follow TDD cycle. Test proves fix and prevents regression.
 
-Never fix bugs without a test.
+Reuse a conforming regression test where available and verify the affected behavior.
 
 ## Final Rule
 
@@ -309,4 +307,4 @@ New behavior requires RED-GREEN-REFACTOR; preserve existing conforming work.
 Otherwise → not TDD
 ```
 
-No exceptions without your human partner's permission.
+Expand checks when impact cannot be bounded. Follow project approval boundaries for reserved decisions.
